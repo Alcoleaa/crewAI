@@ -112,11 +112,9 @@ class Task(BaseModel):
 
     @field_validator("output_file")
     @classmethod
-    def output_file_validattion(cls, value: str) -> str:
-        """Validate the output file path by removing the / from the beginning of the path."""
-        if value.startswith("/"):
-            return value[1:]
-        return value
+    def output_file_validation(cls, value: str) -> str:
+        """Validate the output file path by removing all leading slashes."""
+        return value.lstrip("/")
 
     @model_validator(mode="after")
     def set_attributes_based_on_config(self) -> "Task":

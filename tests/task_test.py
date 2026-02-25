@@ -84,6 +84,33 @@ def test_task_prompt_includes_expected_output():
         execute.assert_called_once_with(task=task, context=None, tools=[])
 
 
+def test_output_file_strips_single_leading_slash():
+    task = Task(
+        description="Test task",
+        expected_output="Test output",
+        output_file="/path/to/output.txt",
+    )
+    assert task.output_file == "path/to/output.txt"
+
+
+def test_output_file_strips_multiple_leading_slashes():
+    task = Task(
+        description="Test task",
+        expected_output="Test output",
+        output_file="//path/to/output.txt",
+    )
+    assert task.output_file == "path/to/output.txt"
+
+
+def test_output_file_unchanged_without_leading_slash():
+    task = Task(
+        description="Test task",
+        expected_output="Test output",
+        output_file="path/to/output.txt",
+    )
+    assert task.output_file == "path/to/output.txt"
+
+
 def test_task_callback():
     researcher = Agent(
         role="Researcher",
